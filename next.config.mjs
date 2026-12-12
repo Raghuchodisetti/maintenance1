@@ -1,5 +1,4 @@
-// Static export served from public_html/maintenance/, so it never overwrites the live site's files.
+// Every URL on the domain shows the maintenance page (afterFiles, so /_next assets still load).
 export default {
-  output: 'export',
-  basePath: '/maintenance',
+  rewrites: async () => [{ source: '/:path*', destination: '/' }],
 };
